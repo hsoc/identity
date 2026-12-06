@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/README.md
+!/STATUS.md
+!/SHA512SUMS
+!/economou-identity-final.pdf
+!/economou-identity-qes.pdf
+!/pq-public.pem
+!/pq-cert.pem
