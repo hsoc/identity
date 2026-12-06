@@ -24,6 +24,7 @@ SHA-512 over DER-encoded SubjectPublicKeyInfo:
 
 ## Identity documents
 
+- [Timestamped identity declaration](economou-identity-timestamped.pdf) — Includes an APED document timestamp covering both digital signatures.
 - [Dual-signed identity declaration](economou-identity-final.pdf)
 - [eIDAS-qualified identity declaration](economou-identity-qes.pdf)
 - [Post-quantum public key](pq-public.pem)
