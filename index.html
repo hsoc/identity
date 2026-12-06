@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="John Economou - eIDAS-linked post-quantum cryptographic identity">
+<title>John Economou | Cryptographic Identity</title>
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+}
+* { box-sizing: border-box; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    max-width: 850px;
+    margin: auto;
+    padding: 32px 20px;
+    line-height: 1.7;
+}
+header { padding: 30px 0; }
+h1 { font-size: 2.6rem; margin-bottom: 0; }
+h2 { font-size: 1.4rem; }
+.subtitle { color: var(--muted); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+}
+.tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin: 4px;
+    color: var(--accent);
+    font-size: .85rem;
+}
+.fingerprint {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    color: var(--accent);
+    padding: 15px;
+    background: var(--bg);
+    border-radius: 6px;
+}
+.download {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+button {
+    background: #21262d;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+footer {
+    color: var(--muted);
+    text-align: center;
+    font-size: .85rem;
+    padding: 30px 0;
+}
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<header>
+<p class="subtitle">PERSONAL CRYPTOGRAPHIC IDENTITY</p>
+<h1>John Economou</h1>
+<p lang="el">Ιωάννης Οικονόμου</p>
+<span class="tag">ML-DSA-87</span>
+<span class="tag">NIST Category 5</span>
+<span class="tag">eIDAS QES</span>
+<span class="tag">SHA-512</span>
+</header>
+
+<section class="card">
+<h2>About this identity</h2>
+<p>An independently controlled post-quantum cryptographic
+identity linked to my legally verified identity through
+an EU-qualified electronic signature under eIDAS.</p>
+<p lang="el">Ανεξάρτητη μετακβαντική κρυπτογραφική ταυτότητα,
+η οποία συνδέεται με την νομίμως επαληθευμένη ταυτότητά μου
+μέσω εγκεκριμένης ηλεκτρονικής υπογραφής κατά eIDAS.</p>
+<p class="subtitle">Established: 6 December 2026 · Greece</p>
+</section>
+
+<section class="card">
+<h2>Public key fingerprint</h2>
+<p>SHA-512 over DER-encoded SubjectPublicKeyInfo</p>
+<div class="fingerprint" id="fingerprint">6849c3e14a30a215250c31e59646f23664951e4fffd2bd4ec92e81bd5c3b4896b7b8c44f5aafa1dbd8e85a8662e3b590308fb1b4d42afb8047af65b5afa7d552</div>
+<br>
+<button id="copy">Copy fingerprint</button>
+<script>
+document.getElementById('copy').onclick = async function () {
+    try {
+        await navigator.clipboard.writeText(
+            document.getElementById('fingerprint').textContent.trim()
+        );
+        this.textContent = 'Copied';
+    } catch {
+        this.textContent = 'Copy manually';
+    }
+};
+</script>
+</section>
+
+<section class="card">
+<h2>Identity documents / Έγγραφα ταυτότητας</h2>
+
+<a class="download" href="economou-identity-timestamped.pdf">
+Timestamped identity declaration — PDF
+</a>
+
+<a class="download" href="economou-identity-final.pdf">
+Dual-signed identity declaration — PDF
+</a>
+
+<a class="download" href="economou-identity-qes.pdf">
+Qualified electronic signature declaration — PDF
+</a>
+
+<a class="download" href="pq-public.pem">
+ML-DSA-87 public key — PEM
+</a>
+
+<a class="download" href="pq-cert.pem">
+Post-quantum X.509 certificate — PEM
+</a>
+
+<a class="download" href="SHA512SUMS">
+SHA-512 file checksums
+</a>
+
+<a class="download" href="STATUS.md">
+Key status and revocation information
+</a>
+</section>
+
+<section class="card">
+<h2>Independent verification / Επαλήθευση</h2>
+
+<h3>1. Verify the qualified signature</h3>
+<pre>pyhanko sign adesverify --eutl-all --pretty-print economou-identity-final.pdf</pre>
+
+<h3>2. Verify the public key fingerprint</h3>
+<pre>openssl x509 -in pq-cert.pem -pubkey -noout |
+openssl pkey -pubin -outform DER |
+openssl dgst -sha512</pre>
+
+<p>Compare the result with the fingerprint in the
+qualified-signed identity declaration before trusting
+the post-quantum certificate.</p>
+
+<h3>3. Verify the post-quantum signature</h3>
+<pre>pyhanko sign validate --trust pq-cert.pem --pretty-print economou-identity-final.pdf</pre>
+
+<p>These validation commands assess different trust
+contexts. A self-issued certificate is not trusted
+by the European Trusted Lists.</p>
+
+<p><a href="https://github.com/hsoc/identity">
+View repository and documentation on GitHub
+</a></p>
+</section>
+
+<section class="card">
+<h2>Trust and legal status</h2>
+<p>The post-quantum certificate is self-issued.
+Its signatures are not qualified electronic signatures
+under eIDAS.</p>
+
+<p>The legal identity binding relies on a conventional
+qualified electronic signature. Continued archival
+protection is necessary for long-term quantum resistance.</p>
+
+<p>The APED document timestamp is embedded, but its
+certificate-chain validation remains unresolved
+in the current pyHanko configuration.</p>
+
+<p>The published key status is informational and is not
+a cryptographically authenticated revocation service.</p>
+</section>
+
+<footer>
+Self-custody · Open standards · Independent verification
+<br>
+John Economou · 2026
+<br>
+<a href="https://github.com/hsoc/identity">GitHub</a>
+</footer>
+
+</body>
+</html>

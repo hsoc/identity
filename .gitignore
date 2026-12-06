@@ -8,3 +8,6 @@
 !/pq-public.pem
 !/pq-cert.pem
 !/economou-identity-timestamped.pdf
+
+!/index.html
+!/.nojekyll
